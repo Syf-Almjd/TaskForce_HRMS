@@ -13,7 +13,9 @@ concurrency:
 jobs:
   analyze-and-test:
     name: Analyze and test
-    runs-on: ubuntu-latest
+    # macOS: some imports use 'Tabs/announcemnets/' while the folder is 'Tabs/Announcemnets/'.
+    # That only resolves on a case-insensitive file system (see README, Known issues).
+    runs-on: macos-latest
     timeout-minutes: 20
 
     steps:
