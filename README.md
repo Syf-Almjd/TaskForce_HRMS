@@ -217,11 +217,12 @@ Things to be aware of:
 - There are no widget, integration or Cubit tests yet. The Cubits call `FirebaseAuth.instance` / `FirebaseFirestore.instance` directly, so testing them would need dependency injection or Firebase mocks.
 - `test/widget_test.dart` is the original Flutter template and is fully commented out. Because it has no `main()`, running plain `flutter test` reports a load failure for that file; run `flutter test test/domain` instead.
 
-CI (`.github/workflows/ci.yml`) runs `flutter analyze` and the unit tests on every push and pull request using Flutter 3.19.6. Analyzer infos and warnings are reported but do not fail the build yet. There is also a `codemagic.yaml` with Android, iOS and web release workflows.
+CI (`.github/workflows/ci.yml`) runs `flutter analyze` and the unit tests on pushes to `master` and on pull requests, using Flutter 3.19.6 on a macOS runner. Analyzer infos and warnings are reported but do not fail the build yet. There is also a `codemagic.yaml` with Android, iOS and web release workflows.
 
 ## Limitations and known issues
 
 - **Pinned to an old Flutter.** With current Flutter (tested with 3.38.5) `flutter pub get` succeeds but `flutter analyze` reports 6 errors: the `package:flutter_gen/gen_l10n/...` synthetic package import was removed from newer Flutter, and `CardTheme` must now be `CardThemeData`. Use Flutter 3.19.x until the code is migrated.
+- **Case-sensitive import paths.** `app_extensions.dart` and `WidgetBuilders.dart` import `Tabs/announcemnets/...` but the folder is `Tabs/Announcemnets/`. This works on macOS and Windows (case-insensitive file systems) but fails to compile on Linux, so CI runs on a macOS runner.
 - **Outdated dependencies.** Firebase packages are on the 2.x/4.x line from early 2024; several packages have newer major versions.
 - **Unused dependencies**: `firebase_storage`, `firebase_in_app_messaging`, `file_picker`, `adaptive_theme`.
 - **Dependency placement**: `device_preview` and `local_auth` are listed under `dev_dependencies` although `device_preview` is imported in `lib/main.dart`; `http` is imported but only available transitively.
