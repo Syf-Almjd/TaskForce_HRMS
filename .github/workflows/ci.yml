@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # pubspec.lock was resolved with Flutter 3.19 (Dart 3.3).
+      # Newer Flutter versions do not compile the app yet (see README, Known issues).
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.19.6
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Analyzer errors fail the build. Existing infos and warnings
+      # (naming, deprecations, BuildContext across async gaps) are reported only.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      # test/widget_test.dart is the commented-out Flutter template and has no main(),
+      # so only the real test suites are run.
+      - name: Unit tests
+        run: flutter test test/domain
