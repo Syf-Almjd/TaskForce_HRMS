@@ -14,7 +14,7 @@ Closes #
 
 ## How was this tested?
 
-- [ ] `flutter analyze` shows no new errors
+- [ ] `flutter analyze` shows no errors or warnings
 - [ ] `flutter test test/domain` passes
 - [ ] Tested on a device or emulator (list device and OS):
 

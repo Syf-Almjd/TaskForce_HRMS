@@ -217,7 +217,7 @@ Things to be aware of:
 - There are no widget, integration or Cubit tests yet. The Cubits call `FirebaseAuth.instance` / `FirebaseFirestore.instance` directly, so testing them would need dependency injection or Firebase mocks.
 - `test/widget_test.dart` is the original Flutter template and is fully commented out. Because it has no `main()`, running plain `flutter test` reports a load failure for that file; run `flutter test test/domain` instead.
 
-CI (`.github/workflows/ci.yml`) runs `flutter analyze` and the unit tests on pushes to `master` and on pull requests, using Flutter 3.19.6 on a macOS runner. Analyzer infos and warnings are reported but do not fail the build yet. There is also a `codemagic.yaml` with Android, iOS and web release workflows.
+CI (`.github/workflows/ci.yml`) runs `flutter analyze` and the unit tests on pushes to `master` and on pull requests, using Flutter 3.19.6 on a macOS runner. On Flutter 3.19.6 the analyzer reports 0 errors, 0 warnings and 52 infos. Errors and warnings fail the build, infos do not. There is also a `codemagic.yaml` with Android, iOS and web release workflows.
 
 ## Limitations and known issues
 
@@ -226,7 +226,7 @@ CI (`.github/workflows/ci.yml`) runs `flutter analyze` and the unit tests on pus
 - **Outdated dependencies.** Firebase packages are on the 2.x/4.x line from early 2024; several packages have newer major versions.
 - **Unused dependencies**: `firebase_storage`, `firebase_in_app_messaging`, `file_picker`, `adaptive_theme`.
 - **Dependency placement**: `device_preview` and `local_auth` are listed under `dev_dependencies` although `device_preview` is imported in `lib/main.dart`; `http` is imported but only available transitively.
-- **Analyzer findings**: mostly naming (`file_names`), `use_build_context_synchronously` and deprecation infos.
+- **Analyzer infos**: 52 on Flutter 3.19.6, mostly file naming (`file_names`) and `use_build_context_synchronously`.
 - **Change password condition looks inverted**: in `edit_profile_screen.dart` `changePassword` is only called when the new password is empty or 8 characters or fewer.
 - Editing the email in Edit Profile updates the Firestore document only, not the Firebase Auth email.
 - **Limited test coverage**: only model serialization is tested.
