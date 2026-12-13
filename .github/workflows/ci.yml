@@ -32,10 +32,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # Analyzer errors fail the build. Existing infos and warnings
-      # (naming, deprecations, BuildContext across async gaps) are reported only.
+      # Errors and warnings fail the build (there are none on Flutter 3.19.6).
+      # The 52 existing infos (file naming, BuildContext across async gaps, etc.)
+      # are reported but not fatal yet.
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: flutter analyze --no-fatal-infos
 
       # test/widget_test.dart is the commented-out Flutter template and has no main(),
       # so only the real test suites are run.

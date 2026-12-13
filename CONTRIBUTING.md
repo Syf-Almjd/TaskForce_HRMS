@@ -38,7 +38,7 @@ flutter analyze
 flutter test test/domain
 ```
 
-Do not introduce new analyzer **errors**. Try not to add new warnings or infos in files you touch.
+CI fails on analyzer errors and warnings. Existing infos are allowed for now; do not add new ones in files you touch.
 
 ## Code guidelines
 
@@ -51,7 +51,7 @@ Do not introduce new analyzer **errors**. Try not to add new warnings or infos i
 ## Pull request checklist
 
 - [ ] The branch is up to date with `master`.
-- [ ] `flutter analyze` shows no new errors.
+- [ ] `flutter analyze` shows no errors or warnings.
 - [ ] `flutter test test/domain` passes, and new logic has tests where practical.
 - [ ] The PR description explains what changed and why, and links the issue.
 - [ ] Screenshots or a short recording are attached for UI changes.
