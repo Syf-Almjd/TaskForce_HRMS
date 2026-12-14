@@ -1,12 +1,5 @@
 # TaskForce HRMS
 
-![Flutter](https://img.shields.io/badge/Flutter-3.19-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)
-![State](https://img.shields.io/badge/State-BLoC%20%2F%20Cubit-5C6BC0)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last commit](https://img.shields.io/github/last-commit/Syf-Almjd/TaskForce_HRMS)
-
 A Flutter + Firebase mobile app that lets staff record attendance, request leave and read company announcements and events from their phone.
 
 ## The problem it solves
@@ -250,12 +243,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature requests use the
 
 Released under the [MIT License](LICENSE).
 
-## More projects
+## Other things I've built
 
-- [Ravel](https://github.com/Syf-Almjd/Ravel): zero-trust security gateway for LLM agents
-- [agentic-clean-coded](https://github.com/Syf-Almjd/agentic-clean-coded): template where people and AI agents ship together
-- [flutter_clean_coded](https://github.com/Syf-Almjd/flutter_clean_coded): feature-first Clean Architecture starter
-- [dart_secure](https://github.com/Syf-Almjd/dart_secure): Flutter security toolkit on pub.dev
+- [Ravel](https://github.com/Syf-Almjd/Ravel), checks LLM prompts and answers
+- [fde-agent-kit](https://github.com/Syf-Almjd/fde-agent-kit), evals and failure rehearsal for agents
+- [webhook-relay](https://github.com/Syf-Almjd/webhook-relay), SSRF-safe webhook delivery, Spring Boot
 
 ## Author
 
