@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-test:
+    name: Analyze and test
+    # macOS: some imports use 'Tabs/announcemnets/' while the folder is 'Tabs/Announcemnets/'.
+    # That only resolves on a case-insensitive file system (see README, Known issues).
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # pubspec.lock was resolved with Flutter 3.19 (Dart 3.3).
+      # Newer Flutter versions do not compile the app yet (see README, Known issues).
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.19.6
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Errors and warnings fail the build (there are none on Flutter 3.19.6).
+      # The 52 existing infos (file naming, BuildContext across async gaps, etc.)
+      # are reported but not fatal yet.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      # test/widget_test.dart is the commented-out Flutter template and has no main(),
+      # so only the real test suites are run.
+      - name: Unit tests
+        run: flutter test test/domain
