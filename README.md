@@ -1,5 +1,12 @@
 # TaskForce HRMS
 
+![Flutter](https://img.shields.io/badge/Flutter-3.19-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)
+![State](https://img.shields.io/badge/State-BLoC%20%2F%20Cubit-5C6BC0)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Last commit](https://img.shields.io/github/last-commit/Syf-Almjd/TaskForce_HRMS)
+
 A Flutter + Firebase mobile app that lets staff record attendance, request leave and read company announcements and events from their phone.
 
 ## The problem it solves
@@ -241,4 +248,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature requests use the
 
 ## License
 
-No license file is included in this repository, so all rights are reserved by the author by default.
+Released under the [MIT License](LICENSE).
+
+## Author
+
+**Saif Almajd** - full-stack / Flutter / AI engineer. GitHub: [@Syf-Almjd](https://github.com/Syf-Almjd)
